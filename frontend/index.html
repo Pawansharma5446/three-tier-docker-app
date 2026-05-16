@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Three Tier App</title>
+</head>
+<body>
+
+<h1>Three Tier Docker Application</h1>
+
+<button onclick="getData()">Get Message</button>
+
+<p id="result"></p>
+
+<script>
+async function getData() {
+    const response = await fetch("http://localhost:5000/api");
+    const data = await response.json();
+
+    document.getElementById("result").innerText = data.message;
+}
+</script>
+
+</body>
+</html>
